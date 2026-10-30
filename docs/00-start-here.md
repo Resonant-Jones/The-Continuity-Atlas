@@ -1,58 +1,37 @@
-# 00 — Start Here
+# 00 - Start Here
 
-Welcome to The Prompt-nomicon. This is the entry point.
+The Continuity Atlas helps preserve intent, architecture and evidence across AI-assisted development. Edition Two adds coordination between agents and the operational context needed to resume work.
 
-## What You'll Learn
+## Choose the Smallest Useful Workflow
 
-By the time you finish this guide, you will know how to:
+**A localized fix:** fill in the [Task Spec](../templates/coding-agent-task.md), authorize the edit, inspect the diff, run the narrow checks and write a receipt in the PR. One person can own all roles. No campaign or second model is required.
 
-1. Write a prompt that defines a **bounded task** a coding agent can actually complete
-2. **Separate planning from implementation** so you don't get "vibe-coded" changes without review
-3. Require **proof surfaces** — reproducible evidence — before accepting any claim
-4. Structure your repo so **decisions, receipts, and current state** stay aligned
-5. Detect and prevent **documentation drift** as code and proofs evolve
+**An architecture-impacting change:** add the accepted contracts, invariants, decision record, proof surface and rollback boundaries. Use [governed execution](governed-execution.md).
 
-## The Discipline in One Sentence
+**Concurrent or delegated work:** identify an integrator, isolate mutable work, declare shared resources and recheck the integrated result. Use [multi-agent development](multi-agent-development.md).
 
-**Prompt → Task → Spec → Execution → Receipt → Drift Review.**
+**Returning after a break:** inspect the current revision and authoritative records, then build a small [work brief](../templates/work-brief.md). Do not replay all chat history or ask a person to restate facts that are available in the repository.
 
-Every step leaves a durable artifact. No step claims the authority of a later step.
+## The Shared Loop
 
-## How to Read This Repo
+```text
+Intent -> Task -> Spec -> Execution -> Receipt -> Drift Review -> Continuity
+```
 
-| If you want to... | Read... |
-|-------------------|---------|
-| Understand the methodology | [`docs/methodology.md`](methodology.md) |
-| Get a coding agent to do a task safely | [`templates/coding-agent-task.md`](../templates/coding-agent-task.md) |
-| Plan architecture without touching code | [`templates/architecture-planning-prompt.md`](../templates/architecture-planning-prompt.md) |
-| Record a decision | [`templates/adr-prompt.md`](../templates/adr-prompt.md) |
-| Verify a claim has real evidence | [`docs/proof-surfaces.md`](proof-surfaces.md) |
-| Check if your docs are stale | [`templates/documentation-drift-review.md`](../templates/documentation-drift-review.md) |
-| See a worked example | [`examples/tiny-cli-refactor/`](../examples/tiny-cli-refactor/) |
-| Launch a multi-step project | [`campaigns/TEMPLATE/`](../campaigns/TEMPLATE/) |
+The stages can share one artifact. They describe responsibilities, not a paperwork quota. [Methodology](methodology.md) explains where validation, integration reconciliation and revalidation fit.
 
-## The Five Truth Surfaces
+## Reading Routes
 
-Every claim about a software system fits into exactly one of these surfaces:
+| Need | Read |
+| --- | --- |
+| Bound a task or campaign | [Governed execution](governed-execution.md) |
+| Coordinate agents safely | [Multi-agent development](multi-agent-development.md) |
+| Preserve working understanding | [Operational continuity](operational-continuity.md) |
+| Decide what is proven and when to stop | [Proof and convergence](proof-and-convergence.md) |
+| Verify a source or resolve a contradiction | [Source grounding](source-grounding.md) |
+| Install the process role | [Continuity Steward](promptnomicon-steward.md) |
+| See the methods together | [Worked handoff](../examples/multi-agent-handoff/README.md) |
 
-1. **Plan** — "This is what we intend to do." Safe claim: "Proposed."
-2. **Implementation** — "We changed the code." Safe claim: "Implemented, not yet proven."
-3. **Test evidence** — "Automated checks passed." Safe claim: "Tested under these conditions."
-4. **Runtime proof** — "We observed it working." Safe claim: "Demonstrated in this environment."
-5. **Release promise** — "Users can use it now." Only valid with current proof and updated docs.
+## One Rule to Carry Forward
 
-**If you remember one thing:** never let a lower-numbered surface claim the authority of a higher-numbered one. A plan is not an implementation. Passing tests is not runtime proof. Yesterday's proof is not today's release promise.
-
-## Your First Session
-
-1. Open [`templates/coding-agent-task.md`](../templates/coding-agent-task.md)
-2. Fill it out for something small — a bug fix, a doc update, a single script
-3. Hand it to your coding agent
-4. When it's done, fill out [`receipts/template.md`](../receipts/template.md)
-5. Run [`templates/documentation-drift-review.md`](../templates/documentation-drift-review.md) to find stale docs
-
-That's the loop. Do it once and you've already improved on "the agent said it works."
-
-## Next
-
-→ [`docs/methodology.md`](methodology.md)
+A plan is not implementation. A passing test is not automatically deployment evidence. A deployed feature is not automatically supported for every environment. A derived summary is not authority. Keep each statement attached to the source, revision, scope and conditions that support it.

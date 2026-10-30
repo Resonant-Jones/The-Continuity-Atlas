@@ -1,38 +1,26 @@
 # Proof: [Campaign Name]
 
-## Campaign Claim
-[What does the completed campaign prove? One sentence.]
+## Bounded Claim and Closure Gate
+[What the campaign must establish; approved baseline and stopping condition.]
 
-## Proof Surface
+## Evidence
+[Link task/PR receipts and integrated proof. Record source/integrated revisions, environment, relevant configuration/dependencies and real versus mocked fixtures.]
 
-### Work Order Receipts
-- [WO-01 receipt](receipts/wo-01.md) — [Brief description of what it proves]
-- [WO-02 receipt](receipts/wo-02.md) — [Brief description]
-- [WO-03 receipt](receipts/wo-03.md) — [Brief description]
+## Observed Results
+[Actual checks and outputs, including failures, skips and blocked proof. Planned commands are not results.]
 
-### End-to-End Proof
-- [Link to end-to-end proof artifact]
-- **Environment:** [Where tested]
-- **Date:** [YYYY-MM-DD]
+## Applicability
+- Status: applicable / needs-revalidation / superseded / unknown
+- Original capture basis and date:
+- Assessment date, relevant changes and reason:
+- Evidence carried forward versus checks actually rerun:
 
-### Regression Test Results
-- [Link to regression test output]
-- **Coverage:** [What was covered]
+## Limits and Deferred Work
+[Unproven behavior, accepted limitations, residual risks and parked refinements.]
 
-## Limits
-- [What this campaign does NOT prove]
-- [Known gaps in the proof surface]
-- [Deferred work or follow-up campaigns needed]
-
-## Evidence Summary
-
-| Claim | Evidence | Status |
-|-------|----------|--------|
-| [Claim 1] | [Receipt or artifact] | Verified / Partial / Not verified |
-| [Claim 2] | [Receipt or artifact] | Verified / Partial / Not verified |
-| [Claim 3] | [Receipt or artifact] | Verified / Partial / Not verified |
-
-## Freshness
-- **Status:** Live / Stale / Synthetic
-- **Date:** [YYYY-MM-DD]
-- **Supersedes:** [Link to prior campaign proof, if any]
+## Revalidation and Closure
+- Integrated result satisfies the approved baseline and invariants:
+- Required proof gates satisfied, or closure blocked:
+- Acceptance owner and decision:
+- Reopening triggers:
+- Deployment/support decision is separate and explicitly recorded when relevant:

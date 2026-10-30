@@ -1,99 +1,27 @@
 # AI-Assisted Coding
 
-*How to use coding agents without collapsing into "the agent said it works" theater.*
+The Continuity Atlas treats the environment around a coding agent as part of the engineering method. Bounded authority, inspectable sources, useful checks and durable handoffs matter more than an impressive completion summary.
 
-## The Problem
+## Before Work
 
-AI coding agents are powerful but ungrounded by default. Without explicit constraints, they will:
+Distinguish exploration, proposal and execution. Define the outcome, exact file boundary, non-goals, acceptance criteria, proof and allowed operations. Use the [Task Spec](../templates/coding-agent-task.md) rather than rebuilding the instructions from memory.
 
-- Invent APIs, files, and components that don't exist
-- Implement solutions without verifying they work
-- Confuse planning with execution
-- Treat their own output as evidence of correctness
-- Make release claims based on code changes alone
+Inspect existing repository instructions and relevant code before describing how the system works. Consult authorized external sources when needed. Incomplete evidence is an uncertainty to resolve, not permission to invent behavior.
 
-The result: teams ship code the agent wrote but nobody verified, docs that describe what the agent intended rather than what exists, and a growing gap between claimed and actual system behavior.
+## During Work
 
-## The Solution: Discipline Over Magic
+Use the model for interpretation and judgment, and procedural tools for repeatable operations. Scripts still need bounded inputs, permissions, failure behavior and verification; automation does not make context or oversight irrelevant.
 
-The Prompt-nomicon replaces "agent magic" with a disciplined workflow. The agent becomes a tool you constrain, not an oracle you trust.
+Prefer the smallest coherent change. Preserve unrelated work. Mark proposed components as new and do not claim validation before running it. Delegate only a bounded question or candidate change, with a named integrator and shared-resource rules.
 
-### Before the Agent Acts
+## After Work
 
-1. **Define the mode.** Is this planning, implementation, research, or audit? Say so explicitly.
-2. **Bind the scope.** What files/areas are in play? What is explicitly forbidden?
-3. **Set acceptance criteria.** What does "done" look like? What validation commands prove it?
-4. **Define the output contract.** What must the agent report back?
+Inspect the diff and actual check results. Confirm that tests address the acceptance criteria rather than merely agreeing with the new code. For integrated changes, verify the combined result and important consumers. Record limitations and revalidate affected documentation.
 
-### While the Agent Acts
+A PR receipt is enough for many small tasks. Use a campaign or independent review only when coordination and risk justify the additional structure.
 
-- The agent must reason within provided evidence, not external knowledge.
-- The agent must not invent files, APIs, or components.
-- The agent must cite sources for its reasoning steps.
-- For repetitive work, the agent should write scripts, not simulate loops in prose.
+## Separate the Surfaces
 
-### After the Agent Acts
+Intent, accepted specification, implementation, tests, runtime observations, deployment and support are related but not interchangeable. They are not a universal numbered ranking: an accepted contract governs intended behavior even when implementation violates it. Derived summaries do not become another authority.
 
-1. **Verify.** Run the validation commands. Check the diff. Look for secrets or scope creep.
-2. **Receipt.** Record what was attempted, what happened, and what remains uncertain.
-3. **Drift check.** Update docs that are now stale. Mark proofs that are now superseded.
-
-## The Five Truth Surfaces
-
-Every claim falls into exactly one of these surfaces. A lower-numbered surface must never claim the authority of a higher-numbered one.
-
-| # | Surface | Meaning | Example |
-|---|---------|---------|---------|
-| 1 | Plan | What we intend to do | "We'll refactor the auth module" |
-| 2 | Implementation | Code we changed | "The auth module now uses tokens" |
-| 3 | Test evidence | Automated checks passed | "Auth tests pass in CI" |
-| 4 | Runtime proof | Observed working behavior | "Auth flow works in staging" |
-| 5 | Release promise | Users can use it | "Token auth is live in production" |
-
-## Agent Selection: When to Use What
-
-### Use a Coding Agent When
-
-- The task requires reading and modifying multiple files
-- The task requires understanding repo structure and patterns
-- The task has clear acceptance criteria you can verify
-- You have bounded the scope to specific areas
-
-### Use a Direct Tool/Script When
-
-- The task requires only one or two operations
-- The output is small and predictable
-- No procedural looping is needed
-- You need deterministic, repeatable behavior
-
-### Use a Human When
-
-- The decision requires judgment the agent cannot exercise
-- The evidence is incomplete or conflicting
-- The scope is unbounded or the goal is still forming
-
-## The Context Budget
-
-Context is scarce. Every included item must earn its place.
-
-**Load context only when it materially improves execution.** This means:
-
-- Don't dump the entire repo into every prompt.
-- Don't include files "just in case" the agent might need them.
-- If a workflow repeats, template it so context is predictable.
-- If a workflow runs unattended, script it so context is irrelevant.
-
-## Common Failure Modes
-
-| Failure | Symptom | Fix |
-|---------|---------|-----|
-| Vibe coding | Accepting agent output without verification | Require receipts and validation |
-| Phantom completion | Agent claims done but nothing works | Require runtime proof, not code claims |
-| Scope creep | Agent refactors unrelated code | Bind scope explicitly in the prompt |
-| Hallucinated APIs | Agent uses functions that don't exist | Require citation of existing code |
-| Doc drift | Docs describe what was intended, not what is | Run drift reviews after every change |
-| Proxy trust | "The tests pass" but tests test the wrong thing | Verify tests match acceptance criteria |
-
-## Next
-
-→ [`docs/vibe-coding-discipline.md`](vibe-coding-discipline.md)
+Read [methodology](methodology.md), [multi-agent development](multi-agent-development.md) and [proof and convergence](proof-and-convergence.md) for the complete workflow. The [worked example](../examples/multi-agent-handoff/README.md) shows why separate agent completion reports cannot substitute for integration evidence.

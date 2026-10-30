@@ -1,34 +1,36 @@
 # Receipt: [Short Title]
 
-## Claim
-[What this receipt proves or disproves, in one sentence.]
+## Claim and Scope
+[Bounded claim, acceptance criteria, included and excluded cases.]
 
-## Environment
-- **Host:** [machine/environment name]
-- **Version/commit:** [git hash or version]
-- **Date:** [YYYY-MM-DD]
-- **Dependencies:** [versions if relevant]
+## Basis
+- Repository, branch/worktree and source revision:
+- Integrated revision and serving build, when relevant:
+- Capture date and environment:
+- Governing contracts and authorization:
+- Relevant configuration, dependency and schema versions:
 
-## Steps
-1. [Command or action — be exact]
-2. [Command or action — be exact]
-3. [...]
+## Actions and Observed Results
+[Exact commands/actions, actual outputs or evidence references, failures, skips and blocked checks. Clearly separate planned commands from executed ones.]
 
-## Observed Result
-[What actually happened. Paste output, describe behavior, note surprises.]
+## Evidence Dimensions
+- Class and tested surface:
+- Capture method:
+- Fixture type and real versus mocked dependencies:
+- Independent observation versus executor report:
 
-## Evidence
-- [Link to full log]
-- [Screenshot]
-- [Test output file]
-- [Terminal recording]
+## Limits and Safe Claim
+[What the result supports, what it does not, and residual risks. No secrets or private data in published evidence.]
 
-## Limits
-- [What this receipt does NOT prove]
-- [Known gaps in coverage]
-- [Edge cases not tested]
+## Applicability
+- Status: applicable / needs-revalidation / superseded / unknown
+- Assessment date and relevant changes examined:
+- Reason, assumptions and revalidation triggers:
+- Checks rerun versus evidence carried forward:
+- Supersedes / superseded by, where relevant:
 
-## Freshness
-- **Status:** Live / Stale / Synthetic / Superseded
-- **Supersedes:** [link to prior receipt, if any]
-- **Superseded by:** [link to newer receipt, if any]
+## Closeout
+- Files changed and commit:
+- ADR/invariant check, when relevant:
+- Documentation updated or explicitly deferred:
+- Deferred work and next authorized action:

@@ -1,66 +1,62 @@
-# Coding-Agent Task Prompt
+# Atomic Coding-Agent Task Spec
 
-Use this template when assigning a bounded implementation task to a coding agent.
+Fill every required field before execution. Replace placeholders with verified paths and commands. Use the architecture-impact additions only when needed. Keep the complete agent handoff inside one fenced Markdown block; do not append hidden instructions outside it.
 
----
+```markdown
+# Title: [One imperative outcome]
 
-## Mode
-Implementation allowed. Only modify files within the approved scope.
+## Workflow Classification
+- Lane: standard | architecture-impact
+- Kind: implementation | repair | verification | documentation
+- Mode and authorization: [Allowed operations and approving authority]
+- Evidence posture: [Documented contract, inspected code, tests, runtime observation, hypothesis, aspiration or unknown; attach sources]
 
-## Goal
-[Describe the user-visible or developer-visible outcome in one or two sentences.]
+## Files and Baseline
+- Repository, base revision, branch and isolated worktree:
+- Authorized files, listed explicitly; mark new files as new:
+- This change belongs in /path/to/owning-file.ext.
+- Relevant repository instructions and existing current-state entrypoint:
+- Unrelated dirty state to preserve:
 
-## Scope
+## Context
+[Why this slice is next; what is proven, assumed and uncertain.]
 
-**Allowed:**
-- [Area A — file, module, directory, or subsystem]
-- [Area B]
-
-**Forbidden:**
-- Secrets or credentials
-- Unrelated refactors
-- Unverified public claims
-- Private/internal context leakage
-- [Any additional restrictions]
-
-## Inputs
-- [Relevant files/docs the agent should read]
-- [Known constraints — e.g., "must work with Python 3.10+"]
-- [Acceptance criteria — e.g., "the endpoint returns 200 for valid input"]
-
-## Constraints
-- The task must be idempotent (running it twice produces the same result).
-- Do not bind fixed ports without checking availability.
-- Do not commit secrets or credentials.
-- Keep generated artifacts in version control or timestamped artifact folders.
-- Make the smallest coherent change — no unrelated refactors.
+## Goal and Requirements
+[One bounded outcome, prerequisites and required behavior.]
 
 ## Acceptance Criteria
-- [ ] [Criterion 1 — specific and verifiable]
-- [ ] [Criterion 2]
-- [ ] [Criterion 3]
+[Observable conditions, including relevant failure and boundary cases.]
+
+## Non-Goals
+[Nearby work that must remain untouched.]
+
+## Architecture-Impact Additions
+[Omit this section for standard work.]
+- Pre-read: current-state authority, canonical ADR index, KB entrypoint and governing contracts.
+- ADR impact: no impact | aligned with named ADRs | new ADR required | named ADR superseded; explain.
+- Current-truth anchors and evidence limits:
+- Non-negotiable invariants and affected consumers:
+- Blast radius, rollback/recovery boundary and exact proof surface:
+- Documentation follow-through; whether current-state or support claims may change:
 
 ## Validation
-Run these commands and report the output:
+[Exact executable commands, working directory and environment/fixture prerequisites. Use the narrowest check that proves the seam. For docs-only work, name documentation checks; do not claim runtime tests apply.]
+[Report pass/fail/skip/block and actual output. Do not silently substitute a weaker check.]
 
-```bash
-# [Command 1]
-# [Command 2]
+## Git
+[Replace every path below with the exact authorized files.]
+    git status --short --branch
+    git diff --check
+    git add -- path/to/authorized-file.ext path/to/authorized-test.ext
+    git diff --cached --check
+    git diff --cached --stat
+    git diff --cached
+    git commit -m "[bounded outcome]"
+[Push, merge and deployment require explicit authorization. Never stage unrelated files.]
+
+## Stop Conditions
+[Missing authority, conflicting contract, unsafe shared state, required scope expansion, failed gate or unavailable proof. Preserve work and report the affected blocker.]
+
+## Closeout
+[Summary, files changed, actual validation and limits, commit hash, deferred work and next authorized action. For architecture-impact work: ADR impact, invariant check, proof results and documentation follow-through.]
 ```
-
-## Required Final Report
-
-The agent must provide:
-
-1. **Summary** — What was done and why
-2. **Files changed** — List of modified/created/deleted files
-3. **Tests/checks run** — Command output
-4. **Evidence** — Screenshots, logs, or other proof
-5. **Known limitations** — What was not done or not proven
-6. **Next-step plan** — What should happen next
-
-## Safety Checks (Agent Must Perform)
-- [ ] No secrets or credentials in the diff
-- [ ] No files modified outside approved scope
-- [ ] No hallucinated APIs, files, or components
-- [ ] Idempotency verified (task can be re-run safely)

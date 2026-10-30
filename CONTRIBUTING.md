@@ -1,58 +1,28 @@
-# Contributing to The Prompt-nomicon
+# Contributing to The Continuity Atlas
 
 ## What Belongs Here
 
-The Prompt-nomicon is an educational resource for disciplined AI-assisted coding. Contributions should:
+Teach a reusable engineering method, not a model-specific trick. Explain the problem, the smallest useful workflow, its failure modes and when the method is unnecessary. Separate recommendations, accepted decisions, observed implementation, evidence and release claims.
 
-- Teach a reusable pattern, not a one-off trick
-- Be grounded in repeatable methodology, not "magic prompt" claims
-- Distinguish plan / implementation / proof / promise as separate truth surfaces
-- Include evidence or clear examples
-- Avoid private implementation details, credentials, or proprietary material
+The Atlas documents the development environment around agents. Product-specific runtime architecture belongs in the product's repository. Generalize examples without publishing private paths, credentials, personal context or customer data.
 
-## What Does Not Belong
+## Contribution Shape
 
-- "Prompt injection" or jailbreak techniques
-- Hype, "mind-blowing," or "secret trick" framing
-- Unsubstantiated claims about any specific model's behavior
-- Private repo paths, internal architecture, or identity-sensitive material
-- Product-specific guidance that cannot be generalized
+- Put explanations in `docs/` and reusable prompts in `templates/`. Templates state mode, inputs, authority, edit boundaries, validation and output.
+- Link a new method from the README and Start Here guide. Pair it with a worked example. Label invented repositories, commands, revisions and results as illustrative.
+- Keep old paths working unless an explicit migration justifies removing them. `promptnomicon-*` names are compatibility paths.
+- Prefer improving an existing method over adding another overlapping authority or checklist.
 
-## How to Contribute
+For an execution change, use the [Task Spec](templates/coding-agent-task.md). For a larger dependency-ordered effort, use the [campaign guide](templates/campaign-spec-directory.md). Do not require a campaign for a small documentation correction.
 
-### Adding a Template
+## Review and Validation
 
-1. Place it in `templates/`
-2. Follow the existing template format: Mode, Inputs, Rules, Output Contract
-3. Add a row to the templates table in `README.md`
+Inspect every changed link, heading and fenced example. Check that target paths exist and that templates agree with their explanatory chapters. Record the exact checks performed and their limits in the PR or a [receipt](receipts/template.md). A Markdown check does not validate the engineering behavior described by the prose.
 
-### Adding a Doc
+This repository does not currently prescribe a universal documentation test command. Do not report a linter, link checker or CI job as passing unless it was actually run. New tooling should have a bounded purpose, documented invocation and tests appropriate to its behavior.
 
-1. Place it in `docs/`
-2. Cross-reference related docs and templates
-3. Use the drift-aware pattern: state whether the doc is current, stale, or superseded
+The [methodology](docs/methodology.md) defines the shared loop; the [evidence rubric](validation/evidence-rubric.md) defines evidence applicability. Update dependent templates together when changing those meanings.
 
-### Adding an Example
+## Style and Conduct
 
-1. Create a directory under `examples/`
-2. Include: `task.md`, `plan.md`, `adr.md`, `proof.md`, `validation-log.md`, `drift-review.md`
-3. Keep the example self-contained and reproducible
-
-### Adding a Campaign
-
-1. Create a directory under `campaigns/`
-2. Follow the `TEMPLATE/` structure
-3. Include receipts for each work order
-
-## Style Guide
-
-- Clear, educational, practical
-- Prefer checklists and templates over prose walls
-- Slightly literary is fine; mystical is not
-- No hype. Receipts or it did not happen.
-- Use `code` for commands and file paths
-- Use **bold** for key principles
-
-## Code of Conduct
-
-Be direct, be evidence-bound, be kind. Assume good faith. Cite your sources.
+Be clear, practical and evidence-bound. Slightly literary is welcome; hype is not. Keep personality out of commands, acceptance criteria, safety instructions and recorded results. Be direct with ideas and considerate with contributors.

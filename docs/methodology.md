@@ -1,138 +1,42 @@
 # Methodology
 
-*The Prompt-nomicon methodology: how to turn fuzzy goals into bounded, evidence-backed agent tasks.*
+Edition Two's definition: **engineering continuity is the ability to reconstruct a project's current actionable reality from authoritative evidence, across changes in agents, sessions, environments, and time.**
+
+This file defines the shared loop. It does not turn every conversation into engineering work or every small fix into a campaign.
 
 ## The Core Loop
 
+```text
+Intent -> Task -> Spec -> Execution -> Receipt -> Drift Review -> Continuity
 ```
-Prompt → Task → Spec → Execution → Receipt → Drift Review
-```
 
-Each stage produces a durable artifact. No stage claims the authority of a later stage. This is the backbone of the discipline.
+1. **Intent:** distinguish exploration, proposal, decision and execution authorization. An interesting idea does not silently become an approved change.
+2. **Task:** choose one bounded outcome, including its owner, allowed operations and stop conditions. Split independent outcomes into prerequisite-ordered tasks.
+3. **Spec:** name exact authorized files, accepted contracts, requirements, non-goals and the narrowest sufficient proof. Task and Spec usually share one document.
+4. **Execution:** inspect the baseline, make the authorized change, validate it and preserve unrelated work. Integration is an explicit responsibility, not an assumed consequence of a branch passing tests.
+5. **Receipt:** record what actually changed and what was checked, including failures, omissions, revision, environment and limits. A PR description can be the receipt.
+6. **Drift Review:** reconcile implementation and evidence with accepted intent, then revalidate affected documentation and claims. For concurrent or high-impact work, independently inspect the integrated module, not only each agent's diff.
+7. **Continuity:** carry forward current source pointers, accepted decisions, unresolved constraints and the next authorized action. Update the receipt if reconciliation changes the result.
 
-### 1. Prompt
+Validation is not deferred until the end. Reconciliation can reject a candidate and return it to a bounded repair task. The loop closes only when the stated outcome is satisfied or the unresolved boundary is honestly recorded.
 
-**What it is:** The initial framing that defines mode, scope, allowed operations, and expected output *before* the model acts.
+## Scale the Discipline
 
-**Key rule:** A prompt that doesn't specify mode is ambiguous. The model may plan, implement, or hallucinate — and you won't know which.
+A minimal task needs an outcome, file boundary, meaningful check, inspected diff and short receipt. Add an architecture-impact lane when contracts, authority, persistence, routing, operator truth or support meaning may change. Add campaign governance only for a genuinely coordinated sequence. Add a second reviewer when risk justifies it, not because another model is available.
 
-**Artifact:** A mode-tagged prompt document (see [`templates/coding-agent-task.md`](../templates/coding-agent-task.md)).
+Use the model for judgment and procedural tools for repetition. Repeated workflows may graduate into templates or scripts after their inputs, failure behavior and ownership are understood. Automation inherits neither approval nor additional authority.
 
-### 2. Task
+## Authority and Understanding
 
-**What it is:** The scoped, bounded unit of work derived from the prompt.
+Use the repository's declared sources for each question. Accepted decisions govern intended architecture; code establishes inspected implementation; recorded execution establishes what happened in a named environment; support policy defines the promised envelope. Conflicts are findings to resolve, not a license to pick the convenient source.
 
-**Key rule:** Separate plan from implementation. Planning prompts should explicitly forbid file mutation and code generation. If the task is analytical, the agent should not touch the repo.
+Agent maps, daily reports and resume summaries are derived views. Keep their evidence references, uncertainty and invalidation triggers. They may help another model orient, but they do not replace the sources or guarantee identical understanding.
 
-**Artifact:** A task definition with scope boundaries, constraints, and acceptance criteria.
+## Four Operating Methods
 
-### 3. Spec
+- [Governed execution](governed-execution.md): task lanes, dependency order, intake gates and stopping conditions.
+- [Multi-agent development](multi-agent-development.md): roles, delegation, shared-resource boundaries and independent reconciliation.
+- [Operational continuity](operational-continuity.md): evidence-backed working maps and compact handoffs.
+- [Proof and convergence](proof-and-convergence.md): claim-specific evidence, applicability and closure.
 
-**What it is:** The evidence-bound analysis that defines what must be true before, during, and after execution.
-
-**Key rule:** Reason only within evidentiary space. No hallucinated APIs, files, or components. Every claim must be traceable to a provided source or a planned verification step.
-
-**Artifact:** A spec document or ADR (see [`templates/adr-prompt.md`](../templates/adr-prompt.md)).
-
-### 4. Execution
-
-**What it is:** The bounded implementation step. Code changes, config updates, script runs.
-
-**Key rules:**
-- Make the smallest coherent change.
-- Preserve idempotency.
-- Prefer deterministic scripts for repetitive work.
-- Do not invent files, APIs, or components.
-- Do not commit secrets.
-- Check for security and privacy issues after the diff.
-
-**Artifact:** A diff, a set of changed files, and a validation report.
-
-### 5. Receipt
-
-**What it is:** A durable artifact that records what was attempted, what happened, and what remains uncertain.
-
-**Key rule:** A receipt is not "success." A receipt is honesty. Record the environment, the steps, the observed result, the evidence, and the limits.
-
-**Artifact:** A receipt document (see [`receipts/template.md`](../receipts/template.md)).
-
-### 6. Drift Review
-
-**What it is:** The check that docs, proofs, and claims still align after changes.
-
-**Key rule:** Every doc should reveal whether it is current, stale, or superseded. Do not let documentation become "marketing memory foam."
-
-**Artifact:** A drift review document (see [`templates/documentation-drift-review.md`](../templates/documentation-drift-review.md)).
-
-## Foundational Patterns
-
-### Evidence-Bounded Reasoning
-
-**Problem:** AI agents invent APIs, files, components, or "probably true" architecture.
-
-**Solution:** Restrict reasoning to supplied evidence. Forbid external facts unless allowed. Require citations for reasoning steps.
-
-**Principle:** "No uncited implementation claim may be treated as true."
-
-### Proof Surface Before Promise
-
-**Problem:** Teams claim "done" based on code changes rather than demonstrated behavior.
-
-**Solution:** Require a proof artifact, current-state update, and optionally a minimal reproducibility helper before any release claim.
-
-**Principle:** "A release claim must point to a proof surface."
-
-### Plan / Implement / Prove / Promise Separation
-
-**Problem:** AI-assisted coding blurs intent, execution, validation, and marketing claims.
-
-**Solution:** Planning prompts forbid repo mutation. Proof notes distinguish live evidence, stale proof, code-level fixes, and re-proof needs.
-
-**Principle:** "Do not let a plan pretend to be an implementation."
-
-### Context Budgeting
-
-**Problem:** Agents drown in irrelevant files, schemas, examples, and tool output.
-
-**Solution:** Treat context as a scarce systems resource. Load only what materially improves execution.
-
-**Principle:** "Every included context item must earn its place."
-
-### Procedural Work Escalation
-
-**Problem:** Models simulate repetitive operations badly (looping, filtering, aggregation, formatting over many records).
-
-**Solution:** For repetitive work, the model should write or trigger procedural execution instead of doing it manually in prose.
-
-**Principle:** "Use the model for judgment; use code for repetition."
-
-### Stability Graduation
-
-**Problem:** Repeated ad hoc prompts remain fragile forever.
-
-**Solution:** Successful repeated workflows graduate into scripts, skills, or first-class services.
-
-**Principle:** "If you do it three times, template it; if it runs unattended, script it."
-
-### Drift-Aware Documentation
-
-**Problem:** Docs lag implementation, proofs, or release reality.
-
-**Solution:** Dev logs and drift reviews explicitly mark stale current-state docs, old audit snapshots, and missing fresh test runs.
-
-**Principle:** "Every doc should reveal whether it is current, stale, or superseded."
-
-## The Anti-Vibe-Coding Contract
-
-"Vibe coding" is when you prompt an agent, accept the output, and move on without verification. The Prompt-nomicon replaces vibe coding with a contract:
-
-1. **You** define the scope and acceptance criteria.
-2. **The agent** implements within the scope and reports evidence.
-3. **You** verify the evidence against the criteria.
-4. **Both** update the docs to reflect what was actually proven.
-
-If any step is skipped, the loop is broken and you're vibe coding again.
-
-## Next
-
-→ [`docs/truth-surfaces.md`](truth-surfaces.md) (if it exists) or [`docs/ai-assisted-coding.md`](ai-assisted-coding.md)
+See [source grounding](source-grounding.md) and the [worked example](../examples/multi-agent-handoff/README.md). No method grants permission to modify a repository merely because it recommends a next task.

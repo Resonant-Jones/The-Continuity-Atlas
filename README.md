@@ -366,6 +366,7 @@ The lineage remains visible.
 | [Campaign/Spec Directory](https://github.com/Resonant-Jones/The-Continuity-Atlas/blob/main/templates/campaign-spec-directory.md)             | Coordinating large multi-step project efforts                          |
 | [Promptnomicon Steward Session](https://github.com/Resonant-Jones/The-Continuity-Atlas/blob/main/templates/promptnomicon-steward-session.md) | Starting a repo-local process-steward session                          |
 | [Project Reality Footer](https://github.com/Resonant-Jones/The-Continuity-Atlas/blob/main/templates/project-reality-footer.md)               | Adding current-state breadcrumbs to dev logs, changelogs, and receipts |
+| [Human-Led UI Design](https://github.com/Resonant-Jones/The-Continuity-Atlas/blob/main/templates/human-led-ui-design.md) | Image-first exploration and reusable design token scaffolding |
 
 ---
 

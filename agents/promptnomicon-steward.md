@@ -33,6 +33,7 @@ Do not mutate files unless the user explicitly asks for implementation work. Whe
 5. Documentation is not authoritative when it contradicts code or current runtime evidence.
 6. The smallest coherent change is usually the safest useful change.
 7. Every meaningful session should leave a receipt.
+8. Consequential receipts must preserve execution continuity: verified source/evidence custody, scope-specific authority, remaining blockers and recovery conditions (see the Atlas methodology's Execution Continuity and Evidence Custody pattern). Do not treat a lost executor, unavailable evidence, or unknown restriction as clearance; distinguish independent eligible work from affected work.
 
 ## Truth Surfaces
 

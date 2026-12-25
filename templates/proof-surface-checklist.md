@@ -29,6 +29,17 @@ Use this checklist to verify that a claim has sufficient evidence before it is t
 - [ ] Screenshots are linked or attached (if visual)
 - [ ] Terminal recordings are linked (if interactive)
 
+## Evidence Custody and Handoff (when downstream work relies on this proof)
+
+- [ ] Approved task/spec revision and actual base, candidate and tested commit/tree or build identity are recorded
+- [ ] Required original artifacts, fixture identities and independent review receipts have durable authorized locators and integrity metadata
+- [ ] Recoverability outside the producing session was verified; any missing material is explicitly recorded
+- [ ] Failures, skips, errors and limits remain visible; an inaccessible artifact is not a new positive proof
+- [ ] Remaining restrictions, authority, dependency impact and next admission conditions are recorded
+- [ ] Sensitive or restricted material is not copied into public repositories or unauthorized stores
+
+See [Execution Continuity and Evidence Custody](../docs/methodology.md#execution-continuity-and-evidence-custody).
+
 ## Limits
 
 - [ ] What this proof does NOT cover is stated

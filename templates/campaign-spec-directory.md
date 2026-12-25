@@ -190,7 +190,9 @@ CAMPAIGN_NAME/
 3. Work through the files in order. Each builds on the previous.
 4. Create a receipt for every work order. Store receipts in `receipts/`.
 5. When all work orders are done, complete `05-proof.md` and `06-rollout.md`.
-6. Run a drift review when the campaign closes.
+6. At each consequential checkpoint, preserve the [receipt's continuity fields](../receipts/template.md#continuity--handoff-when-consequential-work-or-a-downstream-gate-depends-on-this-receipt) and verify evidence custody outside the producing executor.
+7. Recalculate eligible work from scope-specific accepted receipts and the dependency graph. Record blocked work and its affected descendants; independently eligible authorized work may continue. If custody is lost, open a bounded recovery task or receipt rather than repeating unchanged execution attempts. See [Execution Continuity and Evidence Custody](../docs/methodology.md#execution-continuity-and-evidence-custody).
+8. Run a drift review when the campaign closes.
 
 ## Campaign Derivation Rule
 

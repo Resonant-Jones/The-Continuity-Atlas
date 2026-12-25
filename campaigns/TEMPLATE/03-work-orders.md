@@ -1,5 +1,9 @@
 # Work Orders: [Campaign Name]
 
+## Admission and Checkpoint Rule
+
+Dependencies are satisfied by applicable accepted receipts and authority, not status alone. At each consequential checkpoint, preserve verifiable source and evidence custody under the [execution continuity rule](../../docs/methodology.md#execution-continuity-and-evidence-custody). Record blocked tasks, affected dependents, missing evidence and resumption conditions; continue only genuinely independent authorized work. When no eligible work remains, stop with a consolidated disposition. Recovery does not grant implementation, qualification or release authority.
+
 ## WO-01: [Title]
 - **Priority:** Critical / High / Medium / Low
 - **Depends on:** None

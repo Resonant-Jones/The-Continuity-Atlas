@@ -26,6 +26,8 @@ Every release claim must point to a proof surface. Every proof surface must be:
 6. **Limited** — What does this *not* prove?
 7. **Freshness-marked** — Is this current, stale, or superseded?
 
+A proof needed by another executor also needs durable custody. Record the actual tested identity (which may differ from the candidate commit), preserve original permitted artifacts in authorized storage, and verify their recoverability. A checksum alone cannot restore evidence. See [Execution Continuity and Evidence Custody](methodology.md#execution-continuity-and-evidence-custody).
+
 ## What Counts as Evidence?
 
 ### Strong Evidence

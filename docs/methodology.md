@@ -114,6 +114,28 @@ Each stage produces a durable artifact. No stage claims the authority of a later
 
 **Principle:** "If you do it three times, template it; if it runs unattended, script it."
 
+### Execution Continuity and Evidence Custody
+
+**Problem:** A repository can retain every accepted commit while the next executor cannot recover the proof that justified it. A chat transcript, a task marked Done, and a checksum without the referenced bytes are not custody.
+
+**Principle:** Repository continuity is not execution continuity. An accepted checkpoint must survive the executor that produced it.
+
+For consequential work, use the existing receipt as the checkpoint manifest. Before relying on it for a handoff or downstream admission, preserve the following in an authorized, durable location:
+
+- Task identity, approved spec revision, authority boundaries, dependency state, and release disposition.
+- Exact base and candidate commit/tree or immutable build identity; include any uncommitted delta required for recovery, if authorized, with its provenance and integrity check. Record the actual checkout used by CI, including generated merge commits.
+- Reproducible environment and fixture identities: dependency versions or lockfile references, configuration without secrets, fixture version and checksum, and required services.
+- Original relevant command output, test counts (including failures, errors and skips), raw proof artifacts, and independent review receipt when required. Record a durable locator, digest and size (where applicable), custodian, access requirements, and retention horizon for material evidence.
+- Outstanding blockers, known or unknown restriction scope, last safe checkpoint, and the next task-specific admission conditions.
+
+Use a repository for small, non-sensitive artifacts and an approved artifact store or private evidence library for large or sensitive material. Do not commit credentials, personal data, protected logs, or restricted material. Keep only necessary evidence with appropriate access and retention. A temporary workspace path, expired artifact URL, or inaccessible checksum is not sufficient for handoff. Verify that the recorded objects can be recovered outside the producing session; a second authorized reader or fresh checkout is preferable. Historical observations remain historical even when their underlying evidence becomes inaccessible.
+
+**Recovery rule:** If execution custody is lost, stop affected work at its gate and create a bounded recovery receipt or task. Separate source recovery, evidence recovery, environment readiness, permission/restriction status, and engineering failures. Recover original material through authorized access; classify missing or inaccessible evidence honestly. Do not reconstruct receipts, retry a restricted operation, route it through another executor, or treat absence of a restriction record as clearance. Requalify only when separately admitted, against a verified baseline, without laundering prior failures or lowering proof requirements.
+
+Reconcile the dependency graph using accepted scope-specific receipts, not task status alone. Hold affected tasks and their dependent work; continue genuinely independent authorized tasks when their own admission conditions are met. Recovery may establish custody without establishing positive qualification or release readiness. When no eligible work remains, record the consolidated blocker, responsible owner and condition for resumption, then stop rather than polling unchanged conditions.
+
+**Artifact:** The existing [receipt](../receipts/template.md) and [proof-surface checklist](../templates/proof-surface-checklist.md), plus a campaign checkpoint when multiple work orders are involved. No new storage subsystem or reporting system is required.
+
 ### Drift-Aware Documentation
 
 **Problem:** Docs lag implementation, proofs, or release reality.

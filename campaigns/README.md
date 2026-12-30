@@ -12,6 +12,10 @@ Create a campaign when:
 
 Do **not** create a campaign for every task. Group work by risk and loop impact.
 
+## Execution Model
+
+Treat work orders as a dependency graph rather than a mandatory linear sequence. The **Depends on** field defines prerequisites; accepted evidence, scope and authority govern advancement. See [Graph-Based Execution](../docs/graph-based-execution.md).
+
 ## Campaign Structure
 
 ```

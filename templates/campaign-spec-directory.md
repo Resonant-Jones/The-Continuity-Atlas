@@ -4,6 +4,8 @@ Use this template to launch a multi-step project campaign. Copy the `TEMPLATE/` 
 
 ---
 
+Work orders form a dependency graph. Use stable IDs, explicit prerequisites, current acceptance evidence and recorded authority to select eligible work. See [Graph-Based Execution](../docs/graph-based-execution.md).
+
 ## Directory Structure
 
 ```
@@ -94,14 +96,18 @@ CAMPAIGN_NAME/
 - **Depends on:** [WO-00 or none]
 - **Scope:** [What to change]
 - **Acceptance:** [How to verify]
-- **Receipt:** [Link when done]
+- **State:** [Pending / In progress / Blocked / Accepted]
+- **Authority:** [Execution scope and approval gate]
+- **Receipt:** [Link to evidence when available]
 
 ## WO-02: [Title]
 - **Priority:** Critical / High / Medium / Low
 - **Depends on:** [WO-01]
 - **Scope:** [What to change]
 - **Acceptance:** [How to verify]
-- **Receipt:** [Link when done]
+- **State:** [Pending / In progress / Blocked / Accepted]
+- **Authority:** [Execution scope and approval gate]
+- **Receipt:** [Link to evidence when available]
 ```
 
 ### 04-validation.md

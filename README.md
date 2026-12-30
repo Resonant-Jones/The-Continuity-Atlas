@@ -250,6 +250,12 @@ Continuity is the handoff surface between sessions.
 
 ---
 
+## Graph-Based Execution
+
+The Continuity Loop governs an individual task. A campaign connects those tasks into a dependency graph, allowing authorized agents to select eligible work, preserve evidence, and resume across sessions.
+
+Read [Graph-Based Execution](docs/graph-based-execution.md) for the execution frontier, persistent execution, portable campaign state, Mermaid diagrams, and a practical exercise.
+
 ## The Atlas Model
 
 The Continuity Atlas distinguishes several truth surfaces that should remain related but separate.

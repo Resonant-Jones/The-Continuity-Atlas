@@ -31,6 +31,8 @@ Every step leaves a durable artifact. No step claims the authority of a later st
 | See a worked example | [`examples/tiny-cli-refactor/`](../examples/tiny-cli-refactor/) |
 | Launch a multi-step project | [`campaigns/TEMPLATE/`](../campaigns/TEMPLATE/) |
 
+For long-running, multi-agent or resumable projects, study [Graph-Based Execution](graph-based-execution.md) after the core methodology.
+
 ## The Five Truth Surfaces
 
 Every claim about a software system fits into exactly one of these surfaces:
